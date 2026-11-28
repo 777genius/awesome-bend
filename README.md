@@ -16,6 +16,8 @@ Hub packages are pinned to content hashes (`import 0x…/file.bend`); names and 
 
 Compiler behavior and APIs change between releases. Check each package's documented requirements and the [official release notes](https://github.com/bendlang/bend/releases) before updating a working pin; publication on the Hub does not establish compiler compatibility.
 
+**Bend 2.0.40 highlights:** the checker fixes a nonterminating equality proof; `bend --publish` now uploads the adjacent `README.md` for display on the Hub; the release adds a `bend-cache` proof-cache tool, `Array.get_unchecked`, `U32.popcount`, `U32.ctz`, and positioned file writes. See the [2.0.40 release notes](https://github.com/bendlang/bend/releases/tag/v2.0.40) for details. These compiler changes do not imply that every listed package supports 2.0.40.
+
 ## Contents
 
 - [Official](#official)
