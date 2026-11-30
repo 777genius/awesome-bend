@@ -16,7 +16,7 @@ Hub packages are pinned to content hashes (`import 0x…/file.bend`); names and 
 
 Compiler behavior and APIs change between releases. Check each package's documented requirements and the [official release notes](https://github.com/bendlang/bend/releases) before updating a working pin; publication on the Hub does not establish compiler compatibility.
 
-**Bend 2.0.40 highlights:** the checker fixes a nonterminating equality proof; `bend --publish` now uploads the adjacent `README.md` for display on the Hub; the release adds a `bend-cache` proof-cache tool, `Array.get_unchecked`, `U32.popcount`, `U32.ctz`, and positioned file writes. See the [2.0.40 release notes](https://github.com/bendlang/bend/releases/tag/v2.0.40) for details. These compiler changes do not imply that every listed package supports 2.0.40.
+**Bend 2.0.40 highlights:** the checker fixes a nonterminating equality proof; `bend --publish` now uploads the adjacent `README.md` for display on the Hub; the release adds a `bend-cache` proof-cache tool, `Array.get_unchecked`, `U32.popcount`, `U32.ctz`, and positioned file writes. See the release notes linked above for details. These compiler changes do not imply that every listed package supports 2.0.40.
 
 ## Contents
 
@@ -141,6 +141,7 @@ The [daily freshness report](https://github.com/777genius/awesome-bend/actions/w
 - [bend_html](https://github.com/gramrconsulting/bend_html) - Pure typed HTML construction and rendering with proved escaping and list and table shape laws; raw markup is an explicit escape hatch, and the separate kernel verdict has not been run.
 
 - [bend-tpu](https://github.com/hu00yan/bend-tpu) - Experimental tensor offload over TCP from Bend 2 to a JAX worker on Google TPU, with a NumPy fallback and protocol laws; not a native compiler backend, and the colocated TPU configuration lacks end-to-end timing results.
+- [bend-libs](https://github.com/hhefesto/bend-libs) - Web backend libraries for HTTP, routing, JSON, static files, Markdown, hashing, and rate limits, with documented proofs and mutation checks; uses local path imports and a pinned Bend 2.0.39 toolchain. No license file is provided.
 
 ## Tools
 
@@ -251,6 +252,7 @@ Do not use nixpkgs `bend`. That package is Bend 1.
 
 - [Bend 2 CPU parallelism](https://builtwithbend.com/blog/bend-2-cpu-parallelism) - Native range-sum exercise with deliberately incorrect partitions, checked on Bend 2.0.40 across requested CPU thread counts; not a performance benchmark.
 - [Bend 2 file I/O](https://builtwithbend.com/blog/bend-2-file-io) - Native file creation, read-back, close, and failure-control walkthrough on Bend 2.0.40 for Linux x86-64.
+- [Bendoom random table](https://builtwithbend.com/blog/bendoom-random-table) - Small source-reading exercise testing cursor wraparound and out-of-range lookups with stock Bend 2.0.26 on Linux x64; the native game uses a patched compiler.
 
 ## Demos
 
@@ -306,6 +308,7 @@ Do not use nixpkgs `bend`. That package is Bend 1.
 
 - [sudoku-engine-bend](https://github.com/sh4869221b/sudoku-engine-bend) - Sudoku solver, generator, difficulty rater, and CLI with source proofs, independent tests, and a checksum-locked Linux x86-64 toolchain using Bend 2.0.40.
 - [bend2-life](https://github.com/dicenull/bend2-life) - Conway's Game of Life with a proved bit-packed transition core, standalone browser demo, and native macOS application; uses Bend 2.0.40.
+- [maze-generator-bend](https://github.com/hop-/maze-generator-bend) - Five maze-generation algorithms with parallel variants, a 304-case test matrix, proof-checking targets, and documented Zig timing comparisons; requires Bend 2.0.40.
 
 ## Benchmarks
 
@@ -317,6 +320,7 @@ Do not use nixpkgs `bend`. That package is Bend 1.
 - [FlashProve verifier](https://github.com/AbdelStark/flashprove-bend-verifier) - CPU verifier for FlashProve inference proofs with paired Lean and Bend benchmarks and public fixtures; pins Bend 2.0.40, and a general proof of Bend-to-Lean acceptance equivalence remains open.
 
 - [bend-groth16](https://github.com/0xAndoroid/bend-groth16/tree/main/bend2) - BN254 Groth16 prover in Bend 2.0.5 with arkworks reference checks and CPU, Metal, and CUDA measurements; the [published comparisons](https://github.com/0xAndoroid/bend-groth16/blob/main/docs/benchmarks.md) report substantial end-to-end performance deficits against established provers.
+- [bend-isg](https://github.com/mhanii/bend-isg) - Experimental symbolic-planning workloads comparing Bend, Python, C, and OpenMP with matching outputs; published CPU measurements use four virtual CPUs, and GPU timings are not yet available. No license file is provided.
 
 ## Papers
 
