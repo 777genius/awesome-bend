@@ -6,11 +6,13 @@
 
 This list is **current Bend**: `bendlang/bend`, 2.0.x. It is not Bend 1 (`HigherOrderCO/Bend1`, `cargo install bend-lang`, `bend run-cu`).
 
-Catalog updated: **11 November 2026** (targeted additions reviewed 23 November 2026). Latest stable release: [Bend 2.0.40](https://github.com/bendlang/bend/releases/tag/v2.0.40) (verified 28 November 2026).
+Catalog updated: **11 November 2026** (targeted additions reviewed 23 November 2026). Latest stable release: [Bend 2.0.40](https://github.com/bendlang/bend/releases/tag/v2.0.40) (verified 1 December 2026).
 
 ```sh
 curl -fsSL https://bend-lang.com/install.sh | sh
 ```
+
+The official release also supports Homebrew (`brew install bendlang/bend/bend`) and Nix (`nix profile install github:bendlang/bend`). Run `bend version` before trying a project with a specific compiler requirement.
 
 Hub packages are pinned to content hashes (`import 0x…/file.bend`); names and versions are aliases (`import name@version/file.bend`). Names of 12–64 characters can be claimed; shorter names are auctioned. The hub has search, hot/new, and posts. Use a published import below, or clone projects without one.
 
@@ -59,7 +61,7 @@ Entries below identify pinned Hub packages and files. When using a reference in 
 The [daily freshness report](https://github.com/777genius/awesome-bend/actions/workflows/freshness.yml) lists optional updates. Keeping a working pin for a documented compatibility reason is fine.
 
 - [gauss](https://github.com/pjdotson/gauss) - Experimental unit-aware engineering calculation engine with SI dimensions.
-- [unsga3-bend](https://github.com/AppSprout-dev/unsga3-bend) - U-NSGA-III optimiser with constrained problems, on the hub as `import unified-nsga-iii@0.2.2.0/lib.bend`.
+- [unsga3-bend](https://github.com/AppSprout-dev/unsga3-bend) - U-NSGA-III optimiser with constrained problems, on the hub as `import unified-nsga-iii@0.2.2.0/lib.bend`; the [0.2.3 release](https://github.com/AppSprout-dev/unsga3-bend/releases/tag/v0.2.3) documents custom problem evaluation and a consumer check on Bend 2.0.40 for Hub 0.2.3.0. The older pin remains until the new file checksum is independently verified.
 - [bend-lemmas](https://github.com/caiodomingues/bend-lemmas) - Reusable Nat, List, and Bool lemmas for `PROOF.bend` files.
 - [bend-tty](https://github.com/caiodomingues/bend-tty) - Terminal raw mode, key decoding, colour detection, and Unicode display-width operations, with proved pure laws and native and Bun lanes; requires Bend 2.0.40.
 - [scrapanium](https://github.com/0x5f3759df-fs/scrapanium) - HTTP/1.1, HTTP/2, and TLS WebSockets via a native transport.
@@ -87,7 +89,7 @@ The [daily freshness report](https://github.com/777genius/awesome-bend/actions/w
 - [stiff](https://github.com/fraylabs/stiff) - Experimental native HTTP, routing, streaming, and SQLite-backed local state; version 0.6.1 targets Bend 2.0.36 (0.6.0 remains for Bend 2.0.35).
 - [bendygrad](https://github.com/KapioKai/bendygrad) - Tinygrad front-end in Bend 2: views, buffers, autodiff, and SGD.
 - [bend-machines](https://hub.bend-lang.com/0x9fc0cec754888f0fecabce899ddf2ee5/main.bend) - Root-of-Lisp, Core, STG, and STG→C in one hub package, `import 0x9fc0cec754888f0fecabce899ddf2ee5/main.bend`.
-- [bend-kit](https://github.com/paymog/bend-kit) - Independently published Bend 2 packages for codecs, collections, networking, storage, cryptography, services, proto3 codecs with typed `protoc` generation, and binary64 soft-float. Bytes `import bend-kit-bytes@0.3.3.0/bytes.bend`; HTTP `import bend-kit-http@0.38.5.0/http.bend`. The alpha project requires Bend 2.0.38 or newer and Bun 1.4.2 on macOS or Linux (including WSL); use the dependency pins of the receiving package when passing typed values.
+- [bend-kit](https://github.com/paymog/bend-kit) - Independently published Bend 2 packages for codecs, collections, networking, storage, cryptography, services, proto3 codecs with typed `protoc` generation, and binary64 soft-float. Bytes `import bend-kit-bytes@0.3.3.0/bytes.bend`; HTTP `import bend-kit-http@0.38.5.0/http.bend`. The alpha project requires Bend 2.0.38 or newer and Bun 1.4.2 on macOS or Linux (including WSL); use the dependency pins of the receiving package when passing typed values; laws do not cover the C or JavaScript host effects.
 - [V](https://hub.bend-lang.com/n/near-v-framework) - Data structures and architecture as types. Arc `import near-architecture@0.9.1.0/arc.bend`; V `import near-v-framework@0.7.0.0/v.bend`.
 - [jonlib](https://github.com/jonathanperis/jonlib) - Graphics, image-codec, and math library inspired by raylib; requires its pinned Bend 2.0.39 checkout and compiler overlay.
 - [bend-lawful-stdlib](https://hub.bend-lang.com/n/bend-lawful-stdlib) - Typeclass-style Ord, Semigroup, and Group with their laws, `import bend-lawful-stdlib@0.1.0.0/src/class.bend`.
@@ -222,6 +224,9 @@ The [daily freshness report](https://github.com/777genius/awesome-bend/actions/w
 - [bend-lint-rules](https://github.com/davidawad/bend-lint-rules) - Additional dead-definition, complexity, and call-graph lint rules for the upstream bend-lint, with fixtures and a Rust wrapper; pins Bend 2.0.38.
 - [pubend](https://github.com/drawmeanelephant/pubend) - Markdown publication compiler with graph validation, link resolution, deterministic HTML output, and ordinary checker proofs on Bend 2.0.40; the separate kernel verdict is not green.
 
+- [hvm5bis](https://github.com/hhefesto/hvm5bis) - HVM4 interaction-calculus interpreter ported to Bend 2.0.39, with differential tests and kernel-checked arithmetic laws; the full interaction semantics are tested rather than proved, and licensing of the port is unresolved.
+- [mugen](https://github.com/hhefesto/mugen) - Terminal AI chat with a persistent binary summary tree, local tools and subagents, using Claude Code or API-backed providers; the Nix build pins upstream Bend 2 and targets Linux x86-64 and ARM64.
+
 ## Packaging
 
 Do not use nixpkgs `bend`. That package is Bend 1.
@@ -243,7 +248,7 @@ Do not use nixpkgs `bend`. That package is Bend 1.
 
 - [Bend 2 pocket workshop](https://np.github.io/bend-workshop/) - Independent browser workshop with the checker, compiler, proof-hole goals, and proof tools in one page, including a phone interface ([repo](https://github.com/np/bend-workshop)); uses a pinned compiler checkout.
 
-- [bend-tutorial](https://github.com/Ivo-Balbaert/Bend-Tutorial) - Bend hands-on tutorial for beginners coming from Python.
+- [bend-tutorial](https://github.com/Ivo-Balbaert/Bend-Tutorial) - Hands-on tutorial with code samples and exercises for beginners coming from Python; the upstream README documents testing with Bend 2.0.40.
 - [bend2-intro-with-life](https://github.com/Nasu726/bend2-intro-with-life) - Japanese beginner's book that teaches Bend 2 by building a Game of Life, with downloadable PDF and sample code.
 - [bend2-spike](https://github.com/YSRKEN/bend2-spike) - Japanese Bend 2 verification notes: a small proved HTTP server, language probes, benchmark data, and slides covering Bend 2.0.34-2.0.36.
 - [bend-pitfalls](https://github.com/rofrol/bend-pitfalls) - Single-file list of Bend 2 language and compiler pitfalls found in real projects, each entry tagged with the compiler version it was seen with.
@@ -253,6 +258,9 @@ Do not use nixpkgs `bend`. That package is Bend 1.
 - [Bend 2 CPU parallelism](https://builtwithbend.com/blog/bend-2-cpu-parallelism) - Native range-sum exercise with deliberately incorrect partitions, checked on Bend 2.0.40 across requested CPU thread counts; not a performance benchmark.
 - [Bend 2 file I/O](https://builtwithbend.com/blog/bend-2-file-io) - Native file creation, read-back, close, and failure-control walkthrough on Bend 2.0.40 for Linux x86-64.
 - [Bendoom random table](https://builtwithbend.com/blog/bendoom-random-table) - Small source-reading exercise testing cursor wraparound and out-of-range lookups with stock Bend 2.0.26 on Linux x64; the native game uses a patched compiler.
+
+- [Bend 2 HTTP server](https://builtwithbend.com/blog/bend-2-http-server) - Native socket-server and framework walkthrough with response checks on Linux x86-64, using Bend 2.0.39 for the official demo and 2.0.38 for Bendo; not a throughput or kernel-verification benchmark.
+- [Bend 2 package imports](https://builtwithbend.com/blog/bend-2-package-imports) - Worked search, import, and result-checking exercise for a byte-to-hex function, tested with Bend 2.0.35 and 2.0.37 on Linux; not a survey of package compatibility.
 
 ## Demos
 
@@ -317,7 +325,7 @@ Do not use nixpkgs `bend`. That package is Bend 1.
 - [eco-bench](https://github.com/amage-si/eco-bench) - Reproducible AMAGE Eco and GPUI comparisons with raw logs and methodology; measured on Bend 2.0.35 with X11/XWayland, without native Wayland results.
 
 - [Bend checker eval](https://github.com/bendlang/checker-eval) - Official 20-task experiment comparing Claude Opus 5.5 with and without checker feedback, with per-task records and a kernel-verdict acceptance gate.
-- [FlashProve verifier](https://github.com/AbdelStark/flashprove-bend-verifier) - CPU verifier for FlashProve inference proofs with paired Lean and Bend benchmarks and public fixtures; pins Bend 2.0.40, and a general proof of Bend-to-Lean acceptance equivalence remains open.
+- [FlashProve verifier](https://github.com/AbdelStark/flashprove-bend-verifier) - CPU verifier for FlashProve inference proofs with paired Lean and Bend benchmarks and public fixtures; upstream reports kernel rechecking of the standalone verifier and proofs of selected arithmetic and decoding laws on Bend 2.0.40, not a general proof of equivalence to Lean acceptance.
 
 - [bend-groth16](https://github.com/0xAndoroid/bend-groth16/tree/main/bend2) - BN254 Groth16 prover in Bend 2.0.5 with arkworks reference checks and CPU, Metal, and CUDA measurements; the [published comparisons](https://github.com/0xAndoroid/bend-groth16/blob/main/docs/benchmarks.md) report substantial end-to-end performance deficits against established provers.
 - [bend-isg](https://github.com/mhanii/bend-isg) - Experimental symbolic-planning workloads comparing Bend, Python, C, and OpenMP with matching outputs; published CPU measurements use four virtual CPUs, and GPU timings are not yet available. No license file is provided.
@@ -329,6 +337,8 @@ Do not use nixpkgs `bend`. That package is Bend 1.
 - [bendtt.lean](https://github.com/bendlang/bend/blob/main/bend2/bendtt.lean) - BendTT kernel and its proofs in Lean, used to recheck proofs with `bend PROOF.bend --verdict`.
 
 - [Características Funcionais na Verificação de Propriedades em Bend 2](https://github.com/Mateus-Gabardo/bend2-verification) - Portuguese academic case study of an inventory-reservation regression missed by five unit tests but caught by two general laws; [implementation and logs](https://github.com/Mateus-Gabardo/bend2-verification-impl) use Bend 2.0.40.
+
+- [BendEDA](https://github.com/JoeyHammoth/bendEDA) - Research harness for comparing agent-written RTL verification with locked specifications and Bend 2 models; trace conformance works, but the study is in its bootstrap phase and has no final comparative results.
 
 ## Community
 
