@@ -6,7 +6,7 @@
 
 This list is **current Bend**: `bendlang/bend`, 2.0.x. It is not Bend 1 (`HigherOrderCO/Bend1`, `cargo install bend-lang`, `bend run-cu`).
 
-Catalog updated: **11 November 2026** (targeted additions reviewed 23 November 2026). Latest stable release: [Bend 2.0.40](https://github.com/bendlang/bend/releases/tag/v2.0.40) (verified 1 December 2026).
+Catalog updated: **11 November 2026** (targeted additions reviewed 23 November 2026). Latest stable release: [Bend 2.0.40](https://github.com/bendlang/bend/releases/tag/v2.0.40) (verified 2 December 2026).
 
 ```sh
 curl -fsSL https://bend-lang.com/install.sh | sh
@@ -125,7 +125,7 @@ The [daily freshness report](https://github.com/777genius/awesome-bend/actions/w
 - [bend-osdev](https://github.com/ScottMoore0/bend-osdev) - MIT-licensed operating-system libraries: file systems, archives, compression, ELF, partition tables, network headers, capability and LSM policy models, and kernel data structures, each with laws, `--verdict`-accepted proofs, and differential tests; pinned to Bend 2.0.39 and published incrementally on the hub as `bend-osdev-<package>` (for example `import bend-osdev-bytes@0.1.1.1/bytes.bend`).
 - [bend2-libs](https://github.com/nicolas-abril/bend2-libs) - Text, XML, CSS, PNG, JPEG, TrueType, SVG-render, byte, archive, and HTTP/1.1 libraries from nicolas-abril's demos onto the hub under the `gralha-` prefix (for example `import gralha-text-scan@0.1.0.1/scan.bend` and `import gralha-ustar@0.1.0.0/ustar.bend`); requires Bend 2.0.37+.
 - [bentdelta](https://github.com/michaelsproul/bentdelta) - VCDIFF (RFC 3284) delta encoder and decoder compatible with xdelta3, with a machine-checked round-trip law covering targets under 2 GiB less 1 MiB; no license file is provided.
-- [MailBend](https://github.com/albertc71/MailBend) - IMAP/SMTP connector for AI agents with a CLI and MCP server; its mail-safety rules are proved laws, a Rust helper handles TLS, and it pins Bend 2.0.35.
+- [MailBend](https://github.com/albertc71/MailBend) - Linux IMAP/SMTP connector for AI agents with a CLI and MCP server, kernel-checked pure mail-policy laws, and Rust TLS helpers; password login only, with iCloud live-tested; pins Bend 2.0.35.
 - [bend-keccak](https://github.com/Giulio2002/bend-keccak) - Ethereum Keccak-256 with packed arrays and a kernel-checked sponge refinement proof, on the hub as `import 0x48cee57f42dae6ba4c727fbf982cdd4d/keccak.bend`.
 - [bend-visgraph](https://github.com/aaaxn/bend-visgraph) - Visibility graphs of time series ported from ts2vg, natural and horizontal with directed and weighted edges, on the hub as `import bend-visgraph@2.0.0.0/visgraph.bend`; requires Bend 2.0.37.
 - [mlbend-hf](https://github.com/adeerkhan/mlbend-huggingface) - Hugging Face dataset client with dataset metadata, file trees, file bytes, and rows-server reads over JSON HTTP, on the hub as `import mlbend-huggingface@0.1.1.0/main.bend`.
@@ -182,7 +182,7 @@ The [daily freshness report](https://github.com/777genius/awesome-bend/actions/w
 - [BendVerify](https://github.com/kingcharlezz/bendverify) - Proof-carrying compiler optimisation: a Lean-checked equivalence proof before any benchmark.
 - [kbrianps/bend-vscode](https://github.com/kbrianps/bend-vscode) - VS Code highlighting, live diagnostics, hover, and formatting, with bend2-lsp bundled.
 - [bendcheck](https://github.com/Yazington/bendcheck) - Property-based testing with generators, shrinking, and a `lawcheck` script for `LAWS.bend`. Library `import 0x738b30530890e825e0ab81092b94cbfc/check.bend`.
-- [PedroVIOliv/bend-crater](https://github.com/PedroVIOliv/bend-crater) - Hub package type-checking matrix across Bend releases; records errors, timeouts, and missing dependencies.
+- [PedroVIOliv/bend-crater](https://github.com/PedroVIOliv/bend-crater) - Hub package type-checking matrix for Bend releases from 2.0.8 onward ([live matrix](https://pedrovioliv.github.io/bend-crater/)); records errors, timeouts, unsafe annotations, and missing dependencies, not runtime compatibility.
 - [costamatheus97/bend-crater](https://github.com/costamatheus97/bend-crater) - Nightly Hub compatibility matrix for recent releases and upstream main, with checker timings and CPU/JS lane comparisons.
 - [bend2-nvim](https://github.com/nuxyel/bend2-nvim) - Neovim completion, navigation, diagnostics, formatting, and a compiler-backed Proof Explorer.
 - [IlyaGulya/bend2-zed](https://github.com/IlyaGulya/bend2-zed) - Zed development extension with Bend 2 highlighting and the Rust bend2-lsp-rs language server, pinned to v0.7.0 with import completion and indexed symbol auto-import.
@@ -253,7 +253,7 @@ Do not use nixpkgs `bend`. That package is Bend 1.
 - [bend2-spike](https://github.com/YSRKEN/bend2-spike) - Japanese Bend 2 verification notes: a small proved HTTP server, language probes, benchmark data, and slides covering Bend 2.0.34-2.0.36.
 - [bend-pitfalls](https://github.com/rofrol/bend-pitfalls) - Single-file list of Bend 2 language and compiler pitfalls found in real projects, each entry tagged with the compiler version it was seen with.
 
-- [Bend 2 proof workflow](https://builtwithbend.com/blog/bend-2-proof-workflow) - Worked example with positive and negative controls, tested with Bend 2.0.39 on Linux x86-64; the ordinary checker accepted the proof, but the separate kernel verdict failed.
+- [Bend 2 proof workflow](https://builtwithbend.com/blog/bend-2-proof-workflow) - Worked example with positive and negative controls on Linux x86-64; the ordinary checker passed but the kernel verdict failed on Bend 2.0.39, whereas the 21 November retest passed both on Bend 2.0.40.
 
 - [Bend 2 CPU parallelism](https://builtwithbend.com/blog/bend-2-cpu-parallelism) - Native range-sum exercise with deliberately incorrect partitions, checked on Bend 2.0.40 across requested CPU thread counts; not a performance benchmark.
 - [Bend 2 file I/O](https://builtwithbend.com/blog/bend-2-file-io) - Native file creation, read-back, close, and failure-control walkthrough on Bend 2.0.40 for Linux x86-64.
@@ -261,6 +261,8 @@ Do not use nixpkgs `bend`. That package is Bend 1.
 
 - [Bend 2 HTTP server](https://builtwithbend.com/blog/bend-2-http-server) - Native socket-server and framework walkthrough with response checks on Linux x86-64, using Bend 2.0.39 for the official demo and 2.0.38 for Bendo; not a throughput or kernel-verification benchmark.
 - [Bend 2 package imports](https://builtwithbend.com/blog/bend-2-package-imports) - Worked search, import, and result-checking exercise for a byte-to-hex function, tested with Bend 2.0.35 and 2.0.37 on Linux; not a survey of package compatibility.
+
+- [Bend 2 editor tools](https://builtwithbend.com/blog/bend-2-editor-tools) - Source-reviewed comparison of editor extensions and standalone LSP, distinguishing installed and bundled compilers; October and November reviews, not a hands-on compatibility test.
 
 ## Demos
 
@@ -318,6 +320,8 @@ Do not use nixpkgs `bend`. That package is Bend 1.
 - [bend2-life](https://github.com/dicenull/bend2-life) - Conway's Game of Life with a proved bit-packed transition core, standalone browser demo, and native macOS application; uses Bend 2.0.40.
 - [maze-generator-bend](https://github.com/hop-/maze-generator-bend) - Five maze-generation algorithms with parallel variants, a 304-case test matrix, proof-checking targets, and documented Zig timing comparisons; requires Bend 2.0.40.
 
+- [Terrarium](https://github.com/antomanc/terrarium) - Voxel wallpapers generated from GitHub activity, with shared Bend scene logic for native and browser rendering and checked discrete lighting laws; geometry, colours, and the separate kernel verdict are not covered.
+
 ## Benchmarks
 
 - [Official benchmarks](https://github.com/bendlang/bend/tree/main/bench) - Compiler, proof-checker, CPU, and GPU workloads used for Bend's published charts, including a parallel histogram benchmark with C, TypeScript, and Lean comparisons.
@@ -330,6 +334,8 @@ Do not use nixpkgs `bend`. That package is Bend 1.
 - [bend-groth16](https://github.com/0xAndoroid/bend-groth16/tree/main/bend2) - BN254 Groth16 prover in Bend 2.0.5 with arkworks reference checks and CPU, Metal, and CUDA measurements; the [published comparisons](https://github.com/0xAndoroid/bend-groth16/blob/main/docs/benchmarks.md) report substantial end-to-end performance deficits against established provers.
 - [bend-isg](https://github.com/mhanii/bend-isg) - Experimental symbolic-planning workloads comparing Bend, Python, C, and OpenMP with matching outputs; published CPU measurements use four virtual CPUs, and GPU timings are not yet available. No license file is provided.
 
+- [MetalBend](https://github.com/nuxyel/metalbend) - Sixteen ML workloads with bitwise output oracles, handwritten C comparisons, compiler-release regression bisection, and published CPU/CUDA measurements; CI checks outputs rather than GPU performance.
+
 ## Papers
 
 - [BendTT](https://github.com/bendlang/bend/blob/main/paper/BendTT.pdf) - Affine dependent type theory.
@@ -339,6 +345,8 @@ Do not use nixpkgs `bend`. That package is Bend 1.
 - [Características Funcionais na Verificação de Propriedades em Bend 2](https://github.com/Mateus-Gabardo/bend2-verification) - Portuguese academic case study of an inventory-reservation regression missed by five unit tests but caught by two general laws; [implementation and logs](https://github.com/Mateus-Gabardo/bend2-verification-impl) use Bend 2.0.40.
 
 - [BendEDA](https://github.com/JoeyHammoth/bendEDA) - Research harness for comparing agent-written RTL verification with locked specifications and Bend 2 models; trace conformance works, but the study is in its bootstrap phase and has no final comparative results.
+
+- [Quarter Prime Certificate](https://github.com/Jaredcastorena/quarter-prime-certificate) - Computer-assisted next-prime separation certificate with independent Python and JavaScript reproductions and eight kernel-checked laws on Bend 2.0.38; the full analytic argument is not a Bend kernel proof.
 
 ## Community
 
