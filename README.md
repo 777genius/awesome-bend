@@ -6,7 +6,7 @@
 
 This list is **current Bend**: `bendlang/bend`, 2.0.x. It is not Bend 1 (`HigherOrderCO/Bend1`, `cargo install bend-lang`, `bend run-cu`).
 
-Catalog updated: **11 November 2026** (targeted additions reviewed 23 November 2026). Latest stable release: [Bend 2.0.40](https://github.com/bendlang/bend/releases/tag/v2.0.40) (verified 2 December 2026).
+Catalog updated: **11 November 2026** (targeted additions reviewed 23 November 2026). Latest stable release: [Bend 2.0.40](https://github.com/bendlang/bend/releases/tag/v2.0.40) (verified 3 December 2026).
 
 ```sh
 curl -fsSL https://bend-lang.com/install.sh | sh
@@ -138,7 +138,7 @@ The [daily freshness report](https://github.com/777genius/awesome-bend/actions/w
 - [bend-frame](https://github.com/lukaszsamson/bend-frame) - Experimental columnar dataframe library with lazy plans, schema checks, and CSV ETL; import from a checkout, tested with Bend 2.0.39.
 - [Element libraries](https://github.com/jonasporto/element-bend-libs) - Bend 2 browser-engine libraries for HTML, URLs, TLS, cryptography, HTTP, compression, and more; the HTML tree builder implements a subset. Hub `import element-html@0.1.0.0/parse.bend`.
 
-- [bend-arrow](https://github.com/Cameron-Lyons/bend-arrow) - Table queries, Parquet read/write, and Arrow IPC streams in Bend 2.0.40, with native and PyArrow interoperability tests; SQL and Arrow type coverage are partial.
+- [bend-arrow](https://github.com/Cameron-Lyons/bend-arrow) - Table queries, Parquet read/write, and Arrow IPC streams in Bend 2.0.40, with native and PyArrow interoperability tests; the query engine and database format are library-specific, and SQL and interchange type coverage are partial.
 
 - [bend_html](https://github.com/gramrconsulting/bend_html) - Pure typed HTML construction and rendering with proved escaping and list and table shape laws; raw markup is an explicit escape hatch, and the separate kernel verdict has not been run.
 
@@ -194,7 +194,7 @@ The [daily freshness report](https://github.com/777genius/awesome-bend/actions/w
 - [lawcheck](https://github.com/bendlib/bendlib/tree/main/tools/lawcheck) - Finds and shrinks counterexamples to Bend laws, with mutation testing and optional checker/native comparison; tested on Bend 2.0.39.
 - [eco-build](https://github.com/amage-si/eco-build) - Experimental cached, parallel native C build helper for the AMAGE ecosystem; supports official Bend 2.0.37.
 
-- [bend-lint](https://github.com/MattCozendey/bend-lint) - Checker-backed linter and formatter with Bend rule programs and performance diagnostics; uses Bun and an automatically downloaded tested compiler. Windows uses a Bend fork; most fixes need `--fix-dangerously`.
+- [bend-lint](https://github.com/MattCozendey/bend-lint) - Checker-backed linter and formatter with Bend rule programs and performance diagnostics; requires Bun 1.4.3 and downloads its tested compiler. Windows uses a Bend fork; `--fix` applies only proved fixes, while `--fix-dangerously` can change behaviour.
 
 - [bend-tools](https://github.com/viridale/bend-tools) - Shell and Python helpers for emitted-C reference counts, per-law checks, proof diagnostics, and native benchmarks; pinned to Bend 2.0.36.
 - [baton](https://github.com/Flip-Engineering/baton) - Command-line coordinator for native Claude Code, Codex, DeepSeek Harness, Muse, and OMP sessions, with agent teams, Git worktrees, and shared knowledge, written in Bend 2.
@@ -226,6 +226,8 @@ The [daily freshness report](https://github.com/777genius/awesome-bend/actions/w
 
 - [hvm5bis](https://github.com/hhefesto/hvm5bis) - HVM4 interaction-calculus interpreter ported to Bend 2.0.39, with differential tests and kernel-checked arithmetic laws; the full interaction semantics are tested rather than proved, and licensing of the port is unresolved.
 - [mugen](https://github.com/hhefesto/mugen) - Terminal AI chat with a persistent binary summary tree, local tools and subagents, using Claude Code or API-backed providers; the Nix build pins upstream Bend 2 and targets Linux x86-64 and ARM64.
+
+- [bend-fpga](https://github.com/pfrommerd/bend-fpga) - Experimental hardware DSL, Verilog compiler, and IEEE 1364 simulator in Bend, with a counter and LC4 testbeds; the end-to-end compiler correctness theorem is still open.
 
 ## Packaging
 
@@ -263,6 +265,9 @@ Do not use nixpkgs `bend`. That package is Bend 1.
 - [Bend 2 package imports](https://builtwithbend.com/blog/bend-2-package-imports) - Worked search, import, and result-checking exercise for a byte-to-hex function, tested with Bend 2.0.35 and 2.0.37 on Linux; not a survey of package compatibility.
 
 - [Bend 2 editor tools](https://builtwithbend.com/blog/bend-2-editor-tools) - Source-reviewed comparison of editor extensions and standalone LSP, distinguishing installed and bundled compilers; October and November reviews, not a hands-on compatibility test.
+
+- [aoc-bend-2026](https://github.com/JosePedroDias/aoc-bend-2026) - Advent of Code exercises with daily proof gates, a pure drawing library, and practical language notes and runnable examples; an ongoing learning project with AI-assisted solutions.
+- [Project Elastica](https://github.com/larok00/project-elastica) - Early Project Euler solutions in Bend 2 with separate laws, proofs, and a shared repeatable CPU timing harness.
 
 ## Demos
 
