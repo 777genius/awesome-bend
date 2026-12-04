@@ -6,7 +6,7 @@
 
 This list is **current Bend**: `bendlang/bend`, 2.0.x. It is not Bend 1 (`HigherOrderCO/Bend1`, `cargo install bend-lang`, `bend run-cu`).
 
-Catalog updated: **11 November 2026** (targeted additions reviewed 23 November 2026). Latest stable release: [Bend 2.0.40](https://github.com/bendlang/bend/releases/tag/v2.0.40) (verified 3 December 2026).
+Catalog updated: **11 November 2026** (targeted additions reviewed 23 November 2026). Latest stable release: [Bend 2.0.40](https://github.com/bendlang/bend/releases/tag/v2.0.40) (verified 4 December 2026).
 
 ```sh
 curl -fsSL https://bend-lang.com/install.sh | sh
@@ -229,6 +229,8 @@ The [daily freshness report](https://github.com/777genius/awesome-bend/actions/w
 
 - [bend-fpga](https://github.com/pfrommerd/bend-fpga) - Experimental hardware DSL, Verilog compiler, and IEEE 1364 simulator in Bend, with a counter and LC4 testbeds; the end-to-end compiler correctness theorem is still open.
 
+- [bend-vk8s](https://github.com/chenhunghan/bend-vk8s) - Kubernetes cluster runner and virtual-cluster syncer written in Bend, with microVM and Linux native modes, published conformance logs, and macOS and Linux builds.
+
 ## Packaging
 
 Do not use nixpkgs `bend`. That package is Bend 1.
@@ -268,6 +270,8 @@ Do not use nixpkgs `bend`. That package is Bend 1.
 
 - [aoc-bend-2026](https://github.com/JosePedroDias/aoc-bend-2026) - Advent of Code exercises with daily proof gates, a pure drawing library, and practical language notes and runnable examples; an ongoing learning project with AI-assisted solutions.
 - [Project Elastica](https://github.com/larok00/project-elastica) - Early Project Euler solutions in Bend 2 with separate laws, proofs, and a shared repeatable CPU timing harness.
+
+- [Bend 2 map lookup](https://builtwithbend.com/blog/bend-2-map-lookup) - Worked example distinguishing an absent map key from a stored zero with `Map.has` and `Map.get`, tested on Bend 2.0.40; the database comparison reviews the documented API, not persistence at runtime.
 
 ## Demos
 
@@ -327,6 +331,8 @@ Do not use nixpkgs `bend`. That package is Bend 1.
 
 - [Terrarium](https://github.com/antomanc/terrarium) - Voxel wallpapers generated from GitHub activity, with shared Bend scene logic for native and browser rendering and checked discrete lighting laws; geometry, colours, and the separate kernel verdict are not covered.
 
+- [Gaudium](https://github.com/Josephur/Gaudium) - Experimental Intel Gaudi 2 inference engine with a Rust host and a Bend 2 decision core for resource accounting and request routing; proofs cover the core, not the device kernels.
+
 ## Benchmarks
 
 - [Official benchmarks](https://github.com/bendlang/bend/tree/main/bench) - Compiler, proof-checker, CPU, and GPU workloads used for Bend's published charts, including a parallel histogram benchmark with C, TypeScript, and Lean comparisons.
@@ -340,6 +346,8 @@ Do not use nixpkgs `bend`. That package is Bend 1.
 - [bend-isg](https://github.com/mhanii/bend-isg) - Experimental symbolic-planning workloads comparing Bend, Python, C, and OpenMP with matching outputs; published CPU measurements use four virtual CPUs, and GPU timings are not yet available. No license file is provided.
 
 - [MetalBend](https://github.com/nuxyel/metalbend) - Sixteen ML workloads with bitwise output oracles, handwritten C comparisons, compiler-release regression bisection, and published CPU/CUDA measurements; CI checks outputs rather than GPU performance.
+
+- [bend-lab](https://github.com/adeerkhan/bend-lab) - Machine-learning experiment corpus using Bend and BendTorch, with diffusion, flow matching, and transformer comparisons against reference implementations; the documented compiler is Bend 2.0.38 and not every experiment has full parity coverage.
 
 ## Papers
 
