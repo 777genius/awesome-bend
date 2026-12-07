@@ -6,13 +6,13 @@
 
 This list is **current Bend**: `bendlang/bend`, 2.0.x. It is not Bend 1 (`HigherOrderCO/Bend1`, `cargo install bend-lang`, `bend run-cu`).
 
-Catalog updated: **11 November 2026** (targeted additions reviewed 23 November 2026). Latest stable release: [Bend 2.0.40](https://github.com/bendlang/bend/releases/tag/v2.0.40) (verified 4 December 2026).
+Catalog updated: **11 November 2026** (targeted additions reviewed 23 November 2026). Latest stable release: [Bend 2.0.40](https://github.com/bendlang/bend/releases/tag/v2.0.40) (verified 6 December 2026).
 
 ```sh
 curl -fsSL https://bend-lang.com/install.sh | sh
 ```
 
-The official release also supports Homebrew (`brew install bendlang/bend/bend`) and Nix (`nix profile install github:bendlang/bend`). Run `bend version` before trying a project with a specific compiler requirement.
+The official release also supports Homebrew (`brew install bendlang/bend/bend`) and Nix (`nix profile install github:bendlang/bend`). Run `bend version` before trying a project with a specific compiler requirement. For checking untrusted source, use the installed `bend` rather than `bun bend2/main.ts` from a checkout: the latter reads project `bunfig.toml` and `.env`, while the installed CLI ignores them. This is not a sandbox.
 
 Hub packages are pinned to content hashes (`import 0x…/file.bend`); names and versions are aliases (`import name@version/file.bend`). Names of 12–64 characters can be claimed; shorter names are auctioned. The hub has search, hot/new, and posts. Use a published import below, or clone projects without one.
 
@@ -168,7 +168,7 @@ The [daily freshness report](https://github.com/777genius/awesome-bend/actions/w
 - [bendc](https://github.com/Lulzx/bendc) - Self-hosting Bend 2 compiler targeting C, with a type checker, parallel CPU runtime, and Metal GPU backend.
 - [bend2-lsp](https://github.com/don2e4/bend2-lsp) - Standalone language server: diagnostics, hover, go-to-definition, and formatting.
 - [Giulio2002/bend-vscode](https://github.com/Giulio2002/bend-vscode) - VS Code highlighting, autocomplete, compiler diagnostics, and `.bend` file icons.
-- [bend-idea](https://github.com/dearlordylord/bend-idea) - IntelliJ IDEA plugin with completion, navigation, refactoring, formatting, proof workflows, and optional compiler diagnostics.
+- [bend-idea](https://github.com/dearlordylord/bend-idea) - IntelliJ IDEA 2025.1+ plugin with completion, navigation, refactoring, formatting, proof workflows, and optional diagnostics from a separately configured Bend compiler; available on the JetBrains Marketplace.
 - [bendler](https://github.com/lukaszsamson/bendler) - Call Bend from Elixir through a supervised CPU port or an experimental NIF; supports exactly Bend 2.0.36.
 - [bend-frontend](https://github.com/ind-igo/bend-frontend) - Checks full Bend and exports a typed `Core.Program` for backends.
 - [bend-evm](https://github.com/ind-igo/bend-evm) - EVM backend: contracts in Bend, certified IR, and Yul lowering.
@@ -247,7 +247,7 @@ Do not use nixpkgs `bend`. That package is Bend 1.
 - [bend2-from-zero](https://github.com/nohzafk/bend2-from-zero) - From-scratch tutorial ([book](https://nohzafk.github.io/bend2-from-zero/)), including probes that are supposed to fail.
 - [aprendendo-bend2](https://github.com/erickweil/aprendendo-bend2) - Short examples in Portuguese.
 - [Bend, Explained](https://raunak-11.github.io/bend-explainer/) - Interactive beginner explainer of parallelism, laws, and proofs ([repo](https://github.com/raunak-11/bend-explainer)).
-- [bend2.dev](https://bend2.dev/) - Independent notes, syntax primer, and example programs.
+- [bend2.dev](https://bend2.dev/) - Independent reference with worked examples, proof and parallelism tutorials, and installation instructions pinned to Bend 2.0.40.
 - [bend-math](https://github.com/lilalittle/bend-math) - Small executable example of symbolic differentiation and forward-mode automatic differentiation, with a machine-checked agreement proof.
 
 - [Bend 2 pocket workshop](https://np.github.io/bend-workshop/) - Independent browser workshop with the checker, compiler, proof-hole goals, and proof tools in one page, including a phone interface ([repo](https://github.com/np/bend-workshop)); uses a pinned compiler checkout.
@@ -332,6 +332,8 @@ Do not use nixpkgs `bend`. That package is Bend 1.
 - [Terrarium](https://github.com/antomanc/terrarium) - Voxel wallpapers generated from GitHub activity, with shared Bend scene logic for native and browser rendering and checked discrete lighting laws; geometry, colours, and the separate kernel verdict are not covered.
 
 - [Gaudium](https://github.com/Josephur/Gaudium) - Experimental Intel Gaudi 2 inference engine with a Rust host and a Bend 2 decision core for resource accounting and request routing; proofs cover the core, not the device kernels.
+
+- [Proven Mobile Core](https://github.com/eliesgalvira/proven-mobile-core) - Experimental 5G AMF and SMF decision core in Bend with laws for codecs and session state, a Rust network edge, and a NixOS VM test harness; pins Bend 2.0.39 on Linux x86-64. Cryptographic correctness and host effects are not proved, and the author warns that the code has not been human-reviewed.
 
 ## Benchmarks
 
