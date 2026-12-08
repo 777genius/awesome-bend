@@ -6,7 +6,7 @@
 
 This list is **current Bend**: `bendlang/bend`, 2.0.x. It is not Bend 1 (`HigherOrderCO/Bend1`, `cargo install bend-lang`, `bend run-cu`).
 
-Catalog updated: **11 November 2026** (targeted additions reviewed 23 November 2026). Latest stable release: [Bend 2.0.40](https://github.com/bendlang/bend/releases/tag/v2.0.40) (verified 6 December 2026).
+Catalog updated: **11 November 2026** (targeted additions reviewed 23 November 2026). Latest stable release: [Bend 2.0.40](https://github.com/bendlang/bend/releases/tag/v2.0.40) (verified 8 December 2026).
 
 ```sh
 curl -fsSL https://bend-lang.com/install.sh | sh
@@ -208,7 +208,7 @@ The [daily freshness report](https://github.com/777genius/awesome-bend/actions/w
 - [bend-cli](https://github.com/viridale/bend-cli) - Command-line interface library: one declaration yields help, typed argument decoding, shell completions, and man pages, with the behavior stated as Bend laws; on the hub as `import cli@0.3.0.0/cli.bend`, requires Bend 2.0.40+.
 - [bend-ipp](https://github.com/davidawad/bend-ipp) - Pure IPP (RFC 8010/8011) codec over byte lists, tested against Bend 2.0.38; not published on the hub.
 - [bend-iac](https://github.com/erayack/bend-iac) - Proof-oriented infrastructure-as-code planner for Cloudflare that returns an authorized, ordered plan or a blocked explanation, with three safety laws checked by `PROOF.bend`; uses a pinned Bend checkout.
-- [bendbis](https://github.com/hhefesto/bendbis) - Experimental Bend 2 parser and checker implemented in Bend and compared with upstream tests; it does not yet run programs, emit C, or provide its own `--verdict`.
+- [bendbis](https://github.com/hhefesto/bendbis) - Experimental Bend-in-Bend compiler for a subset of Bend 2, with native C emission, parallel CPU execution, a CUDA lane, and published comparisons against Bend 2.0.40; it is not self-hosting, and templates, most effects, JavaScript, and full F64 arithmetic remain unsupported.
 
 - [bend-cache](https://github.com/bendlang/bend/tree/v2.0.40/tools/bend-cache) - Official development-only proof cache for `--check-only` using Bun; run the uncached compiler and `--verdict` before submission or merge.
 - [typed-sql](https://github.com/Cameron-Lyons/typed-sql) - Offline SQL schema checker, typed Bend function generator, and migration runner for SQLite and PostgreSQL, tested with Bend 2.0.40; supports a subset of SQL.
@@ -230,6 +230,8 @@ The [daily freshness report](https://github.com/777genius/awesome-bend/actions/w
 - [bend-fpga](https://github.com/pfrommerd/bend-fpga) - Experimental hardware DSL, Verilog compiler, and IEEE 1364 simulator in Bend, with a counter and LC4 testbeds; the end-to-end compiler correctness theorem is still open.
 
 - [bend-vk8s](https://github.com/chenhunghan/bend-vk8s) - Kubernetes cluster runner and virtual-cluster syncer written in Bend, with microVM and Linux native modes, published conformance logs, and macOS and Linux builds.
+
+- [canonical-bend](https://github.com/nicolas-abril/canonical-bend) - Automated proof and program hole filling with the Canonical type-inhabitation search engine, with quantity-aware search and regression examples; uses a pinned Bend 2 checkout and checks candidates with the ordinary checker, not an independent kernel verdict.
 
 ## Packaging
 
