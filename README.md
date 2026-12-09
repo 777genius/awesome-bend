@@ -6,7 +6,7 @@
 
 This list is **current Bend**: `bendlang/bend`, 2.0.x. It is not Bend 1 (`HigherOrderCO/Bend1`, `cargo install bend-lang`, `bend run-cu`).
 
-Catalog updated: **11 November 2026** (targeted additions reviewed 23 November 2026). Latest stable release: [Bend 2.0.40](https://github.com/bendlang/bend/releases/tag/v2.0.40) (verified 8 December 2026).
+Catalog updated: **11 November 2026** (targeted additions reviewed 23 November 2026). Latest stable release: [Bend 2.0.40](https://github.com/bendlang/bend/releases/tag/v2.0.40) (verified 9 December 2026).
 
 ```sh
 curl -fsSL https://bend-lang.com/install.sh | sh
@@ -187,7 +187,7 @@ The [daily freshness report](https://github.com/777genius/awesome-bend/actions/w
 - [bend2-nvim](https://github.com/nuxyel/bend2-nvim) - Neovim completion, navigation, diagnostics, formatting, and a compiler-backed Proof Explorer.
 - [IlyaGulya/bend2-zed](https://github.com/IlyaGulya/bend2-zed) - Zed development extension with Bend 2 highlighting and the Rust bend2-lsp-rs language server, pinned to v0.7.0 with import completion and indexed symbol auto-import.
 - [ericfode/zed-bend2](https://github.com/ericfode/zed-bend2) - Zed development extension with Tree-sitter highlighting and a bundled compiler-backed language server.
-- [ProofPack State](https://github.com/bkase/proofpack-state) - Read-only Git object reachability, missing-object, and retention queries with a proved set-algebra core.
+- [ProofPack State](https://github.com/bkase/proofpack-state) - Read-only Git object reachability, missing-object, and retention queries with a proved set-algebra core; pins Bend 2.0.32, and a community rerun on 2.0.40 reported a duplicate `U32.popcount` declaration.
 - [Bend verdict investigation](https://github.com/leo-guinan/bend-verdict-investigation) - Reproducible probes for Bend 2.0.32's checker and BendTT kernel, including a reported mismatch that the kernel rejects.
 - [bend2-lsp-rs](https://github.com/IlyaGulya/bend2-lsp-rs) - Rust language server with navigation, completion, diagnostics, and formatting; version 0.7.1 supports multiple compiler diagnostics on verified Bend 2.0.37-2.0.40 builds across macOS, Linux, and Windows on x86_64 and ARM64, and 2.0.32-2.0.36 on Apple Silicon macOS. Windows enhanced checks need a native source build; other compiler builds use CLI diagnostics. Bend and optional bend-lint are installed separately.
 - [Bend for Hermes](https://github.com/kvnloo/bend-native) - Hermes plugin for Bend proof verification with hashed receipts and offline replay; requires Bend 2.0.32+ and Lean 4.34.0.
@@ -274,6 +274,8 @@ Do not use nixpkgs `bend`. That package is Bend 1.
 - [Project Elastica](https://github.com/larok00/project-elastica) - Early Project Euler solutions in Bend 2 with separate laws, proofs, and a shared repeatable CPU timing harness.
 
 - [Bend 2 map lookup](https://builtwithbend.com/blog/bend-2-map-lookup) - Worked example distinguishing an absent map key from a stored zero with `Map.has` and `Map.get`, tested on Bend 2.0.40; the database comparison reviews the documented API, not persistence at runtime.
+- [Bend 2 formal verification](https://builtwithbend.com/blog/bend-2-formal-verification) - Community audit of 17 proof entry files on Bend 2.0.40, comparing ordinary and kernel checks, reporting two failures, and explaining proof boundaries.
+- [belajar-fv](https://github.com/algonacci/belajar-fv) - Indonesian tutorial using Bend laws and proofs as models for JavaScript conformance tests and deliberately introduced bugs, documented on Bend 2.0.40.
 
 ## Demos
 
@@ -364,6 +366,7 @@ Do not use nixpkgs `bend`. That package is Bend 1.
 - [BendEDA](https://github.com/JoeyHammoth/bendEDA) - Research harness for comparing agent-written RTL verification with locked specifications and Bend 2 models; trace conformance works, but the study is in its bootstrap phase and has no final comparative results.
 
 - [Quarter Prime Certificate](https://github.com/Jaredcastorena/quarter-prime-certificate) - Computer-assisted next-prime separation certificate with independent Python and JavaScript reproductions and eight kernel-checked laws on Bend 2.0.38; the full analytic argument is not a Bend kernel proof.
+- [Learn formal verification: TLA+ and Bend 2](https://github.com/derangga/learn-fv) - Comparative study of idempotent payments and stock reservation with Bend 2.0.40 proofs, bounded TLC model checks, and Go conformance tests.
 
 ## Community
 
