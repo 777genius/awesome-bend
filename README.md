@@ -6,7 +6,7 @@
 
 This list is **current Bend**: `bendlang/bend`, 2.0.x. It is not Bend 1 (`HigherOrderCO/Bend1`, `cargo install bend-lang`, `bend run-cu`).
 
-Catalog updated: **11 November 2026** (targeted additions reviewed 23 November 2026). Latest stable release: [Bend 2.0.40](https://github.com/bendlang/bend/releases/tag/v2.0.40) (verified 9 December 2026).
+Catalog updated: **11 November 2026** (targeted additions reviewed 23 November 2026). Latest stable release: [Bend 2.0.40](https://github.com/bendlang/bend/releases/tag/v2.0.40) (verified 10 December 2026).
 
 ```sh
 curl -fsSL https://bend-lang.com/install.sh | sh
@@ -231,7 +231,7 @@ The [daily freshness report](https://github.com/777genius/awesome-bend/actions/w
 
 - [bend-vk8s](https://github.com/chenhunghan/bend-vk8s) - Kubernetes cluster runner and virtual-cluster syncer written in Bend, with microVM and Linux native modes, published conformance logs, and macOS and Linux builds.
 
-- [canonical-bend](https://github.com/nicolas-abril/canonical-bend) - Automated proof and program hole filling with the Canonical type-inhabitation search engine, with quantity-aware search and regression examples; uses a pinned Bend 2 checkout and checks candidates with the ordinary checker, not an independent kernel verdict.
+- [canonical-bend](https://github.com/nicolas-abril/canonical-bend) - Quantity-aware proof and program hole filling with the Canonical type-inhabitation search engine, with optional language-model refinement via `--refine`; uses a pinned Bend 2 checkout and checks candidates with the ordinary checker, not an independent kernel verdict.
 
 ## Packaging
 
@@ -317,7 +317,7 @@ Do not use nixpkgs `bend`. That package is Bend 1.
 
 - [llama.bend](https://github.com/nuxyel/llama.bend) - SmolLM2 inference (135M, 360M, 1.7B) with shape-typed weights and cache laws, read from the downloaded `model.safetensors` and tested against Transformers, on the CPU and the GPU; on the hub as `import bend-ml-llama@0.3.0.0/main.bend`; requires Bend 2.0.40.
 - [rubend](https://github.com/yuzyayvri/rubend) - 3×3 Rubik's cube solver written in Bend 2 with proved cube rules and pruning-table generators, plus a Three.js workbench; requires Nix and Bend 2.0.37.
-- [bendSVM](https://github.com/CrocSwap/bendSVM) - Bounded Bend 2 to Solana SBF compiler and SDK exercised by token, vesting, exchange, and AMM applications with proved laws; requires a pinned Bend checkout and platform-tools.
+- [bendSVM](https://github.com/CrocSwap/bendSVM) - Bounded Bend 2 to Solana SBF compiler and SDK with six applications, including batch settlement and paged queues, and source-law and SMT refinement checks; the deployed binary is not formally verified. Requires a pinned Bend checkout and platform-tools; the [8 December external-alpha run](https://github.com/CrocSwap/bendSVM/actions/runs/48167910565) failed.
 
 - [framebender](https://github.com/luiscleto/framebender) - VCF variant normalizer with machine-checked laws and comparisons against bcftools; requires Bend 2.0.40+, clang, libdeflate, and samtools.
 - [episteme](https://github.com/Emerging-Patterns/episteme) - Local retrieval over books, chats, and Git history, returning cited source paragraphs selected by reader models; its MCP server has no built-in authorization, and the default reader needs a CUDA GPU.
@@ -338,6 +338,8 @@ Do not use nixpkgs `bend`. That package is Bend 1.
 - [Gaudium](https://github.com/Josephur/Gaudium) - Experimental Intel Gaudi 2 inference engine with a Rust host and a Bend 2 decision core for resource accounting and request routing; proofs cover the core, not the device kernels.
 
 - [Proven Mobile Core](https://github.com/eliesgalvira/proven-mobile-core) - Experimental 5G AMF and SMF decision core in Bend with laws for codecs and session state, a Rust network edge, and a NixOS VM test harness; pins Bend 2.0.39 on Linux x86-64. Cryptographic correctness and host effects are not proved, and the author warns that the code has not been human-reviewed.
+
+- [The Rules](https://github.com/James-AdaptIntel/uk-proved-rules) - Executable models of eight selected UK legal and regulatory rules, with Bend 2.0.40 laws, kernel checks, mutation tests, and JavaScript modules; proofs cover the encoded models, not the correctness of their legal interpretations.
 
 ## Benchmarks
 
