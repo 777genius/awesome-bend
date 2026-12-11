@@ -6,7 +6,7 @@
 
 This list is **current Bend**: `bendlang/bend`, 2.0.x. It is not Bend 1 (`HigherOrderCO/Bend1`, `cargo install bend-lang`, `bend run-cu`).
 
-Catalog updated: **11 November 2026** (targeted additions reviewed 23 November 2026). Latest stable release: [Bend 2.0.40](https://github.com/bendlang/bend/releases/tag/v2.0.40) (verified 10 December 2026).
+Catalog updated: **11 November 2026** (targeted additions reviewed 23 November 2026). Latest stable release: [Bend 2.0.41](https://github.com/bendlang/bend/releases/tag/v2.0.41) (verified 11 December 2026).
 
 ```sh
 curl -fsSL https://bend-lang.com/install.sh | sh
@@ -18,7 +18,9 @@ Hub packages are pinned to content hashes (`import 0x…/file.bend`); names and 
 
 Compiler behavior and APIs change between releases. Check each package's documented requirements and the [official release notes](https://github.com/bendlang/bend/releases) before updating a working pin; publication on the Hub does not establish compiler compatibility.
 
-**Bend 2.0.40 highlights:** the checker fixes a nonterminating equality proof; `bend --publish` now uploads the adjacent `README.md` for display on the Hub; the release adds a `bend-cache` proof-cache tool, `Array.get_unchecked`, `U32.popcount`, `U32.ctz`, and positioned file writes. See the release notes linked above for details. These compiler changes do not imply that every listed package supports 2.0.40.
+**Bend 2.0.41 highlights:** CLI diagnostics include source locations; `Window.scale` supports display-native pixels; checker indexing and core `Nat`, `String`, `Map`, and file I/O operations receive performance improvements. The release also fixes checker/verdict, JavaScript module export, native runtime, and formatter issues. See the release notes linked above for details. These compiler changes do not imply that every listed package supports 2.0.41.
+
+The previous [2.0.40 release](https://github.com/bendlang/bend/releases/tag/v2.0.40) introduced Hub README uploads, `bend-cache`, `Array.get_unchecked`, `U32.popcount`, `U32.ctz`, and positioned file writes, and fixed a nonterminating equality proof.
 
 ## Contents
 
@@ -276,6 +278,8 @@ Do not use nixpkgs `bend`. That package is Bend 1.
 - [Bend 2 map lookup](https://builtwithbend.com/blog/bend-2-map-lookup) - Worked example distinguishing an absent map key from a stored zero with `Map.has` and `Map.get`, tested on Bend 2.0.40; the database comparison reviews the documented API, not persistence at runtime.
 - [Bend 2 formal verification](https://builtwithbend.com/blog/bend-2-formal-verification) - Community audit of 17 proof entry files on Bend 2.0.40, comparing ordinary and kernel checks, reporting two failures, and explaining proof boundaries.
 - [belajar-fv](https://github.com/algonacci/belajar-fv) - Indonesian tutorial using Bend laws and proofs as models for JavaScript conformance tests and deliberately introduced bugs, documented on Bend 2.0.40.
+
+- [Holy Trinity Testing](https://github.com/Eris-Margeta/holy-trinity-testing) - Formal-methods tutorial and CLI combining TLA+, Lean 4, and Bend 2; its WAL replay example uses Bend 2.0.40, concrete crash scenarios, a prediction table checked against Python tests, and a deliberately broken model. Uses the ordinary checker, not a kernel verdict.
 
 ## Demos
 
