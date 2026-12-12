@@ -235,6 +235,8 @@ The [daily freshness report](https://github.com/777genius/awesome-bend/actions/w
 
 - [canonical-bend](https://github.com/nicolas-abril/canonical-bend) - Quantity-aware proof and program hole filling with the Canonical type-inhabitation search engine, with optional language-model refinement via `--refine`; uses a pinned Bend 2 checkout and checks candidates with the ordinary checker, not an independent kernel verdict.
 
+- [Blend](https://github.com/dmbarbour/blend) - Source-to-source compiler for static objects, inheritance, overrides, and family-specific laws in Bend 2; includes generated examples and a checker and kernel-verdict test gate, and currently installs from source.
+
 ## Packaging
 
 Do not use nixpkgs `bend`. That package is Bend 1.
@@ -280,6 +282,8 @@ Do not use nixpkgs `bend`. That package is Bend 1.
 - [belajar-fv](https://github.com/algonacci/belajar-fv) - Indonesian tutorial using Bend laws and proofs as models for JavaScript conformance tests and deliberately introduced bugs, documented on Bend 2.0.40.
 
 - [Holy Trinity Testing](https://github.com/Eris-Margeta/holy-trinity-testing) - Formal-methods tutorial and CLI combining TLA+, Lean 4, and Bend 2; its WAL replay example uses Bend 2.0.40, concrete crash scenarios, a prediction table checked against Python tests, and a deliberately broken model. Uses the ordinary checker, not a kernel verdict.
+
+- [Bend 2 from JavaScript](https://builtwithbend.com/blog/bend-2-javascript) - Tested ES-module and browser-bundling examples on Bend 2.0.40 and Node.js 24.22.1, covering host value conversion, in-place arrays, and recursion limits; module export behavior changed in 2.0.41.
 
 ## Demos
 
@@ -344,6 +348,8 @@ Do not use nixpkgs `bend`. That package is Bend 1.
 - [Proven Mobile Core](https://github.com/eliesgalvira/proven-mobile-core) - Experimental 5G AMF and SMF decision core in Bend with laws for codecs and session state, a Rust network edge, and a NixOS VM test harness; pins Bend 2.0.39 on Linux x86-64. Cryptographic correctness and host effects are not proved, and the author warns that the code has not been human-reviewed.
 
 - [The Rules](https://github.com/James-AdaptIntel/uk-proved-rules) - Executable models of eight selected UK legal and regulatory rules, with Bend 2.0.40 laws, kernel checks, mutation tests, and JavaScript modules; proofs cover the encoded models, not the correctness of their legal interpretations.
+
+- [blood-bend](https://github.com/davidghatley/blood-bend) - Parallel two-pair ledger demo on Bend 2.0.41 with conservation and empty-source laws, native execution, and a Python runner that rejects a deliberately incorrect transfer using the ordinary checker; the Blood-language host integration is planned.
 
 ## Benchmarks
 
