@@ -125,7 +125,7 @@ The [daily freshness report](https://github.com/777genius/awesome-bend/actions/w
 - [bend-sat](https://github.com/sebastian-griego/bend-sat) - Experimental SAT solver with watched literals, first-UIP learning, and a proved result checker with DPLL fallback; validated on a pinned Bend 2.0.37 macOS arm64 setup. No license file is provided.
 - [bendtorch](https://github.com/aaaxn/bendtorch) - Experimental F32 tensor library with shape-indexed storage, tensor autograd, losses, and SGD, with MNIST training checked against PyTorch. Hub `import bendtorch-core@0.1.0.0/src/tensor/core.bend`; requires its pinned Bend compiler checkout.
 - [bend-osdev](https://github.com/ScottMoore0/bend-osdev) - MIT-licensed operating-system libraries: file systems, archives, compression, ELF, partition tables, network headers, capability and LSM policy models, and kernel data structures, each with laws, `--verdict`-accepted proofs, and differential tests; pinned to Bend 2.0.39 and published incrementally on the hub as `bend-osdev-<package>` (for example `import bend-osdev-bytes@0.1.1.1/bytes.bend`).
-- [bend2-libs](https://github.com/nicolas-abril/bend2-libs) - Text, XML, CSS, PNG, JPEG, TrueType, SVG-render, byte, archive, and HTTP/1.1 libraries from nicolas-abril's demos onto the hub under the `gralha-` prefix (for example `import gralha-text-scan@0.1.0.1/scan.bend` and `import gralha-ustar@0.1.0.0/ustar.bend`); requires Bend 2.0.37+.
+- [bend2-libs](https://github.com/nicolas-abril/bend2-libs) - Text, XML, CSS, PNG, JPEG, TrueType, SVG-render, byte, archive, and HTTP/1.1 libraries from nicolas-abril's demos onto the hub under the `gralha-` prefix (for example `import gralha-text-scan@0.1.0.1/scan.bend` and `import gralha-ustar@0.1.0.0/ustar.bend`); requires Bend 2.0.37+. The current proved archive packages additionally need a Base with `Nat.mod.go` (merged 18 November 2026); their full checks can use about 6 GB of memory.
 - [bentdelta](https://github.com/michaelsproul/bentdelta) - VCDIFF (RFC 3284) delta encoder and decoder compatible with xdelta3, with a machine-checked round-trip law covering targets under 2 GiB less 1 MiB; no license file is provided.
 - [MailBend](https://github.com/albertc71/MailBend) - Linux IMAP/SMTP connector for AI agents with a CLI and MCP server, kernel-checked pure mail-policy laws, and Rust TLS helpers; password login only, with iCloud live-tested; pins Bend 2.0.35.
 - [bend-keccak](https://github.com/Giulio2002/bend-keccak) - Ethereum Keccak-256 with packed arrays and a kernel-checked sponge refinement proof, on the hub as `import 0x48cee57f42dae6ba4c727fbf982cdd4d/keccak.bend`.
@@ -146,6 +146,7 @@ The [daily freshness report](https://github.com/777genius/awesome-bend/actions/w
 
 - [bend-tpu](https://github.com/hu00yan/bend-tpu) - Experimental tensor offload over TCP from Bend 2 to a JAX worker on Google TPU, with a NumPy fallback and protocol laws; not a native compiler backend, and the colocated TPU configuration lacks end-to-end timing results.
 - [bend-libs](https://github.com/hhefesto/bend-libs) - Web backend libraries for HTTP, routing, JSON, static files, Markdown, hashing, and rate limits, with documented proofs and mutation checks; uses local path imports and a pinned Bend 2.0.39 toolchain. No license file is provided.
+- [bend-zip](https://github.com/hhefesto/bend-zip) - Deterministic uncompressed ZIP creation, sequential ZIP reading, and capped streaming raw DEFLATE inflation; differential tests against Haskell zip-archive and zlib are documented on Bend 2.0.39. Reads from a checkout; extracted CRCs are not verified and the output cap can be exceeded by up to 64 KiB.
 
 ## Tools
 
@@ -180,7 +181,7 @@ The [daily freshness report](https://github.com/777genius/awesome-bend/actions/w
 - [jev-fabric](https://github.com/fabric-runtime/jev-fabric) - Native process orchestration with bounded logs and typed Jev decisions, preserving provider JSON, refusals, and provenance, with opt-in image references and long context; version 0.8.1 requires Bend 2.0.38 when building from source.
 - [bend-ldd](https://github.com/nohzafk/bend-ldd) - Agent skill for law-driven Bend 2: state laws, falsify them, prove them, then mutate the core.
 - [bend-falsify](https://github.com/nohzafk/bend-falsify) - Falsifies Bend 2 laws on literal instances and checks each proof against a mutant, with optional bounded parallel mutation checks.
-- [bend-emit](https://github.com/nohzafk/bend-emit) - Compiles a pure Bend core to a typed ES module with named exports and TypeScript declarations; version 0.4.3 requires Bun and exactly Bend 2.0.39.
+- [bend-emit](https://github.com/nohzafk/bend-emit) - Compiles a pure Bend core to a typed ES module with named exports and TypeScript declarations; version 0.5.2 bundles Bend 2.0.41 source and requires Bun, but generated modules need neither Bend nor Bun at runtime; the generated JavaScript is not independently proved.
 - [BendVerify](https://github.com/kingcharlezz/bendverify) - Proof-carrying compiler optimisation: a Lean-checked equivalence proof before any benchmark.
 - [kbrianps/bend-vscode](https://github.com/kbrianps/bend-vscode) - VS Code highlighting, live diagnostics, hover, and formatting, with bend2-lsp bundled.
 - [bendcheck](https://github.com/Yazington/bendcheck) - Property-based testing with generators, shrinking, and a `lawcheck` script for `LAWS.bend`. Library `import 0x738b30530890e825e0ab81092b94cbfc/check.bend`.
@@ -236,6 +237,8 @@ The [daily freshness report](https://github.com/777genius/awesome-bend/actions/w
 - [canonical-bend](https://github.com/nicolas-abril/canonical-bend) - Quantity-aware proof and program hole filling with the Canonical type-inhabitation search engine, with optional language-model refinement via `--refine`; uses a pinned Bend 2 checkout and checks candidates with the ordinary checker, not an independent kernel verdict.
 
 - [Blend](https://github.com/dmbarbour/blend) - Source-to-source compiler for static objects, inheritance, overrides, and family-specific laws in Bend 2; includes generated examples and a checker and kernel-verdict test gate, and currently installs from source.
+- [The Git Inn](https://github.com/bazer/the-git-inn) - Experimental Linux CLI for sharing independent Git clones among developers and coding agents, with SQLite reservations, recovery and tested concurrency rules; source builds use Bend 2.0.41. Use disposable clones first.
+- [bend-emit-cl](https://github.com/nohzafk/bend-emit-cl) - Compiles pure Bend definitions to Common Lisp for SBCL, with typed code generation, conformance tests, and native graphics demos; pins Bend 2.0.41. Bend proofs do not independently verify the generated Lisp.
 
 ## Packaging
 
@@ -253,7 +256,7 @@ Do not use nixpkgs `bend`. That package is Bend 1.
 - [bend2-from-zero](https://github.com/nohzafk/bend2-from-zero) - From-scratch tutorial ([book](https://nohzafk.github.io/bend2-from-zero/)), including probes that are supposed to fail.
 - [aprendendo-bend2](https://github.com/erickweil/aprendendo-bend2) - Short examples in Portuguese.
 - [Bend, Explained](https://raunak-11.github.io/bend-explainer/) - Interactive beginner explainer of parallelism, laws, and proofs ([repo](https://github.com/raunak-11/bend-explainer)).
-- [bend2.dev](https://bend2.dev/) - Independent reference with worked examples, proof and parallelism tutorials, and installation instructions pinned to Bend 2.0.40.
+- [bend2.dev](https://bend2.dev/) - Independent reference with worked examples, proof and parallelism tutorials, and installation instructions pinned to Bend 2.0.41.
 - [bend-math](https://github.com/lilalittle/bend-math) - Small executable example of symbolic differentiation and forward-mode automatic differentiation, with a machine-checked agreement proof.
 
 - [Bend 2 pocket workshop](https://np.github.io/bend-workshop/) - Independent browser workshop with the checker, compiler, proof-hole goals, and proof tools in one page, including a phone interface ([repo](https://github.com/np/bend-workshop)); uses a pinned compiler checkout.
@@ -347,7 +350,7 @@ Do not use nixpkgs `bend`. That package is Bend 1.
 
 - [Proven Mobile Core](https://github.com/eliesgalvira/proven-mobile-core) - Experimental 5G AMF and SMF decision core in Bend with laws for codecs and session state, a Rust network edge, and a NixOS VM test harness; pins Bend 2.0.39 on Linux x86-64. Cryptographic correctness and host effects are not proved, and the author warns that the code has not been human-reviewed.
 
-- [The Rules](https://github.com/James-AdaptIntel/uk-proved-rules) - Executable models of eight selected UK legal and regulatory rules, with Bend 2.0.40 laws, kernel checks, mutation tests, and JavaScript modules; proofs cover the encoded models, not the correctness of their legal interpretations.
+- [The Rules](https://github.com/James-AdaptIntel/proved-rules) - Executable models of ten selected UK, EU, and financial regulatory rules, with Bend 2.0.41 laws, kernel checks, mutation tests, and JavaScript modules; proofs cover the encoded models, not the correctness of their legal interpretations.
 
 - [blood-bend](https://github.com/davidghatley/blood-bend) - Parallel two-pair ledger demo on Bend 2.0.41 with conservation and empty-source laws, native execution, and a Python runner that rejects a deliberately incorrect transfer using the ordinary checker; the Blood-language host integration is planned.
 
