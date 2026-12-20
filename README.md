@@ -148,6 +148,9 @@ The [daily freshness report](https://github.com/777genius/awesome-bend/actions/w
 - [bend-libs](https://github.com/hhefesto/bend-libs) - Web backend libraries for HTTP, routing, JSON, static files, Markdown, hashing, and rate limits, with documented proofs and mutation checks; uses local path imports and a pinned Bend 2.0.39 toolchain. No license file is provided.
 - [bend-zip](https://github.com/hhefesto/bend-zip) - Deterministic uncompressed ZIP creation, sequential ZIP reading, and capped streaming raw DEFLATE inflation; differential tests against Haskell zip-archive and zlib are documented on Bend 2.0.39. Reads from a checkout; extracted CRCs are not verified and the output cap can be exceeded by up to 64 KiB.
 
+- [bend-mem](https://github.com/banancello/bend-mem) - Native arena and fixed-size pool allocators with typed buffers and opaque handles, tested with Bend 2.0.41; ordinary checker proofs cover selected mathematical cases, not allocator or C FFI correctness, and the kernel check runs out of fuel.
+- [tamandua](https://github.com/Marcux777/tamandua) - Experimental CSV tables and machine-learning feature preparation, including filtering, imputation, category encoding, and F32 matrices; source examples and differential test scripts target Bend 2.0.40, with joins and grouping planned.
+
 ## Tools
 
 - [bolt](https://github.com/Emerging-Patterns/bolt) - Linter, checker, and LSP written in Bend, with a VS Code extension, on the hub as `import bolt@1.28.0.0/main.bend`; upstream releases starting at 1.65.0 use `bolt check` and `bolt format` in place of the old lint and format commands.
@@ -197,7 +200,7 @@ The [daily freshness report](https://github.com/777genius/awesome-bend/actions/w
 - [lawcheck](https://github.com/bendlib/bendlib/tree/main/tools/lawcheck) - Finds and shrinks counterexamples to Bend laws, with mutation testing and optional checker/native comparison; tested on Bend 2.0.39.
 - [eco-build](https://github.com/amage-si/eco-build) - Experimental cached, parallel native C build helper for the AMAGE ecosystem; supports official Bend 2.0.37.
 
-- [bend-lint](https://github.com/MattCozendey/bend-lint) - Checker-backed linter and formatter with Bend rule programs and performance diagnostics; requires Bun 1.4.3 and downloads its tested compiler. Windows uses a Bend fork; `--fix` applies only proved fixes, while `--fix-dangerously` can change behaviour.
+- [bend-lint](https://github.com/MattCozendey/bend-lint) - Per-project checker-backed linter and formatter with Bend rules, editor overlays, and skipped-rule diagnostics; requires Bun 1.4.3 according to its README, and the 0.3.10 source pins Bend 2.0.41. Windows uses a Bend fork; `--fix` applies only proved fixes, while `--fix-dangerously` can change behaviour.
 
 - [bend-tools](https://github.com/viridale/bend-tools) - Shell and Python helpers for emitted-C reference counts, per-law checks, proof diagnostics, and native benchmarks; pinned to Bend 2.0.36.
 - [baton](https://github.com/Flip-Engineering/baton) - Command-line coordinator for native Claude Code, Codex, DeepSeek Harness, Muse, and OMP sessions, with agent teams, Git worktrees, and shared knowledge, written in Bend 2.
@@ -239,6 +242,8 @@ The [daily freshness report](https://github.com/777genius/awesome-bend/actions/w
 - [Blend](https://github.com/dmbarbour/blend) - Source-to-source compiler for static objects, inheritance, overrides, and family-specific laws in Bend 2; includes generated examples and a checker and kernel-verdict test gate, and currently installs from source.
 - [The Git Inn](https://github.com/bazer/the-git-inn) - Experimental Linux CLI for sharing independent Git clones among developers and coding agents, with SQLite reservations, recovery and tested concurrency rules; source builds use Bend 2.0.41. Use disposable clones first.
 - [bend-emit-cl](https://github.com/nohzafk/bend-emit-cl) - Compiles pure Bend definitions to Common Lisp for SBCL, with typed code generation, conformance tests, and native graphics demos; pins Bend 2.0.41. Bend proofs do not independently verify the generated Lisp.
+
+- [bend2rattle](https://github.com/audreyt/bend2rattle) - Translates a subset of Bend 2 to Rattle and AnTT specifications, with a self-reproducing emission core, scalar translation checks, and Rust projection tests; pins Bend 2.0.16, and local CI does not establish a Rattle verdict.
 
 ## Packaging
 
@@ -287,6 +292,8 @@ Do not use nixpkgs `bend`. That package is Bend 1.
 - [Holy Trinity Testing](https://github.com/Eris-Margeta/holy-trinity-testing) - Formal-methods tutorial and CLI combining TLA+, Lean 4, and Bend 2; its WAL replay example uses Bend 2.0.40, concrete crash scenarios, a prediction table checked against Python tests, and a deliberately broken model. Uses the ordinary checker, not a kernel verdict.
 
 - [Bend 2 from JavaScript](https://builtwithbend.com/blog/bend-2-javascript) - Tested ES-module and browser-bundling examples on Bend 2.0.40 and Node.js 24.22.1, covering host value conversion, in-place arrays, and recursion limits; module export behavior changed in 2.0.41.
+
+- [Porting to Bend 2](https://builtwithbend.com/blog/bend-1-vs-bend-2) - Tested migration walkthrough for a parallel sum on Bend 2.0.41, covering typed definitions, termination, integer overflow, and insufficient recursion fuel; Linux x86-64 results, not a speed benchmark.
 
 ## Demos
 
@@ -366,7 +373,7 @@ Do not use nixpkgs `bend`. That package is Bend 1.
 - [bend-groth16](https://github.com/0xAndoroid/bend-groth16/tree/main/bend2) - BN254 Groth16 prover in Bend 2.0.5 with arkworks reference checks and CPU, Metal, and CUDA measurements; the [published comparisons](https://github.com/0xAndoroid/bend-groth16/blob/main/docs/benchmarks.md) report substantial end-to-end performance deficits against established provers.
 - [bend-isg](https://github.com/mhanii/bend-isg) - Experimental symbolic-planning workloads comparing Bend, Python, C, and OpenMP with matching outputs; published CPU measurements use four virtual CPUs, and GPU timings are not yet available. No license file is provided.
 
-- [MetalBend](https://github.com/nuxyel/metalbend) - Sixteen ML workloads with bitwise output oracles, handwritten C comparisons, compiler-release regression bisection, and published CPU/CUDA measurements; CI checks outputs rather than GPU performance.
+- [MetalBend](https://github.com/nuxyel/metalbend) - Seventeen ML workloads, including convolution training, with bitwise output oracles, handwritten C comparisons, compiler-release regression bisection, and published CPU/CUDA measurements; CI checks outputs rather than GPU performance, and the convolution oracle does not cover its discarded input gradient.
 
 - [bend-lab](https://github.com/adeerkhan/bend-lab) - Machine-learning experiment corpus using Bend and BendTorch, with diffusion, flow matching, and transformer comparisons against reference implementations; the documented compiler is Bend 2.0.38 and not every experiment has full parity coverage.
 
