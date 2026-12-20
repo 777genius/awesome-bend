@@ -48,7 +48,7 @@ The previous [2.0.40 release](https://github.com/bendlang/bend/releases/tag/v2.0
 
 ## Catalog
 
-- [Bend Packages](https://777genius.github.io/bend-packages/) - Community catalog with search, filters, and copy-import. Not the official hub.
+- [Bend Packages](https://777genius.github.io/bend-packages/) - Independent community catalog combining curated Awesome Bend entries and official Hub publications, with exact-name search, Hub popularity and update rankings, source-only filters, and verified copy-imports. Latest named imports are offered only after manifest and file SHA-256 checks; reviewed compatibility pins remain available. Hash-only imports are immutable; publication integrity does not establish compiler compatibility.
 - [bend-catalog](https://kbrianps.github.io/bend-catalog/) - Live hub index: every hash, laws, size, and import line ([repo](https://github.com/kbrianps/bend-catalog)).
 - [Bend Docs](https://bendlib.github.io/bendlib/) - Generated API docs, checker status, and law search for BendHub packages ([repo](https://github.com/bendlib/bendlib)).
 
