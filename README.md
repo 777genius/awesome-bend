@@ -135,7 +135,7 @@ The [daily freshness report](https://github.com/777genius/awesome-bend/actions/w
 - [mlbend-metrics](https://github.com/adeerkhan/mlbend-metrics) - Regression and classification metrics (MSE, MAE, RMSE, accuracy, precision, recall, F1) with an `ALL PROOFS CHECK` gate and no `@unsafe`, on the hub as `import mlbend-metrics@0.1.0.0/main.bend`.
 - [bend-env](https://github.com/adeerkhan/bend-env) - Project and environment manager: a manifest, lockfile, and pinned package environment resolved and verified against BendHub; no package-hub release of its own.
 - [Bendo](https://github.com/opencoredev/bendo) - Pre-alpha Hono-style web framework with routing, parsing, JSON, and validation proved in `LAWS.bend`, plus a typed TypeScript client; pins Bend 2.0.38 and is not published on the hub.
-- [BendTorch](https://github.com/nuxyel/BendTorch) - Typed layers with forward and backward passes, losses, optimizers and checkpoints over bend-ml's tensors, trained step for step against PyTorch twins on MNIST, a two-layer Llama and SmolLM2 (135M to 1.7B), with structural laws checked by `--verdict` and parallel CPU and GPU builds of the same layers, on the hub as `import bendtorch@2.1.0.0/main.bend`; requires Bend 2.0.40.
+- [BendTorch](https://github.com/nuxyel/BendTorch) - Typed layers with forward and backward passes, losses, optimizers and checkpoints over bend-ml's tensors, trained step for step against PyTorch twins on MNIST, a two-layer Llama and SmolLM2 (135M to 1.7B), with structural laws checked by `--verdict` and parallel CPU and GPU builds of the same layers, on the hub as `import bendtorch@2.1.0.0/main.bend`; requires Bend 2.0.40. Upstream 3.0.0.0 documents general-rank tensors, broadcasting, and gradient accumulation; the older import remains pending independent verification of the new file checksum.
 
 - [bend-frame](https://github.com/lukaszsamson/bend-frame) - Experimental columnar dataframe library with lazy plans, schema checks, and CSV ETL; import from a checkout, tested with Bend 2.0.39.
 - [Element libraries](https://github.com/jonasporto/element-bend-libs) - Bend 2 browser-engine libraries for HTML, URLs, TLS, cryptography, HTTP, compression, and more; the HTML tree builder implements a subset. Hub `import element-html@0.1.0.0/parse.bend`.
@@ -150,6 +150,8 @@ The [daily freshness report](https://github.com/777genius/awesome-bend/actions/w
 
 - [bend-mem](https://github.com/banancello/bend-mem) - Native arena and fixed-size pool allocators with typed buffers and opaque handles, tested with Bend 2.0.41; ordinary checker proofs cover selected mathematical cases, not allocator or C FFI correctness, and the kernel check runs out of fuel.
 - [tamandua](https://github.com/Marcux777/tamandua) - Experimental CSV tables and machine-learning feature preparation, including filtering, imputation, category encoding, and F32 matrices; source examples and differential test scripts target Bend 2.0.40, with joins and grouping planned.
+
+- [bend-pg](https://github.com/hhefesto/bend-pg) - PostgreSQL client through the external `psql` executable, with transaction scripts, JSON results, and laws covering query-script construction; the source checkout requires sibling libraries and pins Bend 2.0.39.
 
 ## Tools
 
@@ -244,6 +246,8 @@ The [daily freshness report](https://github.com/777genius/awesome-bend/actions/w
 - [bend-emit-cl](https://github.com/nohzafk/bend-emit-cl) - Compiles pure Bend definitions to Common Lisp for SBCL, with typed code generation, conformance tests, and native graphics demos; pins Bend 2.0.41. Bend proofs do not independently verify the generated Lisp.
 
 - [bend2rattle](https://github.com/audreyt/bend2rattle) - Translates a subset of Bend 2 to Rattle and AnTT specifications, with a self-reproducing emission core, scalar translation checks, and Rust projection tests; pins Bend 2.0.16, and local CI does not establish a Rattle verdict.
+
+- [bend-bridge](https://github.com/BryanCE/bend-bridge) - TypeScript-to-Bend type generator, proof and compilation pipeline, and typed JavaScript bindings with runtime boundary checks; requires Bend 2.0.40+ and TypeScript 7.1+, with source-built package tarballs and a payment-state example documented.
 
 ## Packaging
 
