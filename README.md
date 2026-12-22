@@ -245,7 +245,7 @@ The [daily freshness report](https://github.com/777genius/awesome-bend/actions/w
 - [The Git Inn](https://github.com/bazer/the-git-inn) - Experimental Linux CLI for sharing independent Git clones among developers and coding agents, with SQLite reservations, recovery and tested concurrency rules; source builds use Bend 2.0.41. Use disposable clones first.
 - [bend-emit-cl](https://github.com/nohzafk/bend-emit-cl) - Compiles pure Bend definitions to Common Lisp for SBCL, with typed code generation, conformance tests, and native graphics demos; pins Bend 2.0.41. Bend proofs do not independently verify the generated Lisp.
 
-- [bend2rattle](https://github.com/audreyt/bend2rattle) - Translates a subset of Bend 2 to Rattle and AnTT specifications, with a self-reproducing emission core, scalar translation checks, and Rust projection tests; pins Bend 2.0.16, and local CI does not establish a Rattle verdict.
+- [bend2rattle](https://github.com/audreyt/bend2rattle) - Translates Bend 2 to Rattle code, AnTT specifications and proofs, with a measured result for each syntax form, Base definition, and program in Bend's repository; pins Bend 2.0.41. A host performs all effects, and CI does not run Rattle.
 
 - [bend-bridge](https://github.com/BryanCE/bend-bridge) - TypeScript-to-Bend type generator, proof and compilation pipeline, and typed JavaScript bindings with runtime boundary checks; requires Bend 2.0.40+ and TypeScript 7.1+, with source-built package tarballs and a payment-state example documented.
 
