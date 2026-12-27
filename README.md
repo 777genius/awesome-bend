@@ -6,7 +6,7 @@
 
 This list is **current Bend**: `bendlang/bend`, 2.0.x. It is not Bend 1 (`HigherOrderCO/Bend1`, `cargo install bend-lang`, `bend run-cu`).
 
-Catalog updated: **11 November 2026** (targeted additions reviewed 23 November 2026). Latest stable release: [Bend 2.0.41](https://github.com/bendlang/bend/releases/tag/v2.0.41) (verified 11 December 2026).
+Catalog updated: **11 November 2026** (targeted additions reviewed 23 November 2026). Latest stable release: [Bend 2.0.41](https://github.com/bendlang/bend/releases/tag/v2.0.41) (verified 27 December 2026).
 
 ```sh
 curl -fsSL https://bend-lang.com/install.sh | sh
@@ -249,6 +249,9 @@ The [daily freshness report](https://github.com/777genius/awesome-bend/actions/w
 
 - [bend-bridge](https://github.com/BryanCE/bend-bridge) - TypeScript-to-Bend type generator, proof and compilation pipeline, and typed JavaScript bindings with runtime boundary checks; requires Bend 2.0.40+ and TypeScript 7.1+, with source-built package tarballs and a payment-state example documented.
 
+- [bend2blood](https://github.com/caiodomingues/bend2blood) - Experimental Bend-to-Blood source compiler with CPU parallelism, native effects and upstream test-suite comparisons; requires Bun and Blood 0.0.22, with GPU execution, windows and audio unsupported.
+- [bend-wasm](https://github.com/r33drichards/bend-wasm) - Experimental browser compiler for a subset of Bend 2, generating WebAssembly and WebGPU from a shared traversal plan; requires Node.js 22.18+ and a pinned Bend 2.0.39 checkout, with bounded recursion and restricted language coverage.
+
 ## Packaging
 
 Do not use nixpkgs `bend`. That package is Bend 1.
@@ -365,6 +368,8 @@ Do not use nixpkgs `bend`. That package is Bend 1.
 
 - [blood-bend](https://github.com/davidghatley/blood-bend) - Parallel two-pair ledger demo on Bend 2.0.41 with conservation and empty-source laws, native execution, and a Python runner that rejects a deliberately incorrect transfer using the ordinary checker; the Blood-language host integration is planned.
 
+- [snake-game-bend](https://github.com/davisantx/snake-game-bend) - Native Linux Snake game with classic and wraparound walls, parallel quadtree rendering and sixteen source laws for input, movement and scoring; uses Bend 2.0.41 and X11.
+
 ## Benchmarks
 
 - [Official benchmarks](https://github.com/bendlang/bend/tree/main/bench) - Compiler, proof-checker, CPU, and GPU workloads used for Bend's published charts, including a parallel histogram benchmark with C, TypeScript, and Lean comparisons.
@@ -380,6 +385,8 @@ Do not use nixpkgs `bend`. That package is Bend 1.
 - [MetalBend](https://github.com/nuxyel/metalbend) - Seventeen ML workloads, including convolution training, with bitwise output oracles, handwritten C comparisons, compiler-release regression bisection, and published CPU/CUDA measurements; CI checks outputs rather than GPU performance, and the convolution oracle does not cover its discarded input gradient.
 
 - [bend-lab](https://github.com/adeerkhan/bend-lab) - Machine-learning experiment corpus using Bend and BendTorch, with diffusion, flow matching, and transformer comparisons against reference implementations; the documented compiler is Bend 2.0.38 and not every experiment has full parity coverage.
+
+- [proof-carrying-media-bench](https://github.com/Amarel-Taylor-Scott/proof-carrying-media-bench) - Procedural video and audio comparison with recorded render and verification timings from 25 December 2026; seven Bend laws passed the ordinary checker, but the separate kernel verdict failed because the installed Lean version was incompatible. The implementations differ in visual output.
 
 ## Papers
 
