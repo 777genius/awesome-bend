@@ -153,6 +153,8 @@ The [daily freshness report](https://github.com/777genius/awesome-bend/actions/w
 
 - [bend-pg](https://github.com/hhefesto/bend-pg) - PostgreSQL client through the external `psql` executable, with transaction scripts, JSON results, and laws covering query-script construction; the source checkout requires sibling libraries and pins Bend 2.0.39.
 
+- [bend-qt](https://github.com/Bobini1/bend-qt) - Native Qt Widgets and Qt Quick bindings with widget, filesystem explorer, and QML examples; distribution artifacts include the Qt runtime and target Bend 2.0.40.
+
 ## Tools
 
 - [bolt](https://github.com/Emerging-Patterns/bolt) - Linter, checker, and LSP written in Bend, with a VS Code extension, on the hub as `import bolt@1.28.0.0/main.bend`; upstream releases starting at 1.65.0 use `bolt check` and `bolt format` in place of the old lint and format commands.
@@ -301,6 +303,8 @@ Do not use nixpkgs `bend`. That package is Bend 1.
 - [Bend 2 from JavaScript](https://builtwithbend.com/blog/bend-2-javascript) - Tested ES-module and browser-bundling examples on Bend 2.0.40 and Node.js 24.22.1, covering host value conversion, in-place arrays, and recursion limits; module export behavior changed in 2.0.41.
 
 - [Porting to Bend 2](https://builtwithbend.com/blog/bend-1-vs-bend-2) - Tested migration walkthrough for a parallel sum on Bend 2.0.41, covering typed definitions, termination, integer overflow, and insufficient recursion fuel; Linux x86-64 results, not a speed benchmark.
+
+- [Bend 2 at the SF Lean Meetup](https://www.infoq.com/news/2026/12/bend-formal-autoresearch-loops/) - InfoQ's 27 December 2026 report on CPU and GPU execution, law-driven AI coding, and the distinction between the everyday checker and the verified Lean kernel.
 
 ## Demos
 
